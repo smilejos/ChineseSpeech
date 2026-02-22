@@ -1,0 +1,28 @@
+<div class="reader-container">
+    <header class="reader-header">
+        <a routerLink="/" class="back-btn">‹ 返回</a>
+        <h2 class="reader-title">{{ title() }}</h2>
+        <div class="mode-switcher">
+            <button class="theme-btn" (click)="toggleCompact()" title="切換列印版面">
+                {{ isCompactMode() ? '恢復版面' : '縮小版面' }}
+            </button>
+            <button class="theme-btn" (click)="toggleTheme()" title="切換色彩">
+                {{ isLightTheme() ? '🌙 深色' : '☀️ 淺色' }}
+            </button>
+            <div class="divider"></div>
+            @for (m of modes; track m.key) {
+            <button class="mode-btn" [class.active]="mode() === m.key" (click)="setMode(m.key)">{{ m.label }}</button>
+            }
+        </div>
+    </header>
+
+    <main class="reader-main">
+        @if (loading()) {
+        <div class="status">載入中...</div>
+        } @else if (error()) {
+        <div class="status error">{{ error() }}</div>
+        } @else {
+        <app-script-view [lines]="lines()" [mode]="mode()" />
+        }
+    </main>
+</div>

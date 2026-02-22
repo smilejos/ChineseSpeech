@@ -1,0 +1,65 @@
+<div class="script-body">
+    @for (line of lines; track $index) {
+    <p class="script-line" [class.bullet-line]="line[0]!.char === '•'">
+        @for (token of line; track $index) {
+
+        @if (token.char === '•') {
+        <span class="bullet">•</span>
+
+        } @else if (token.type === 'punct') {
+        @if (mode === 'chinese' || mode === 'both') {
+        <span class="punct">{{ token.char }}</span>
+        }
+
+        } @else if (mode === 'chinese') {
+        <span class="char-plain">{{ token.char }}</span>
+
+        } @else if (mode === 'bopomofo' && token.bopomofo) {
+        <!-- Bopomofo-only mode: vertical stack, no character -->
+        <span class="bopo-block bopo-only">
+            @if (isDotTone(token.bopomofo)) {
+            <!-- ˙ above the phonetics -->
+            <span class="bopo-inner bopo-inner--top">
+                <span class="bopo-tone bopo-tone--top">˙</span>
+                <span class="bopo-main">{{ getBase(token.bopomofo) }}</span>
+            </span>
+            } @else {
+            <!-- ˊˇˋ to the right, vertically centered -->
+            <span class="bopo-inner bopo-inner--right">
+                <span class="bopo-main">{{ getBase(token.bopomofo) }}</span>
+                @if (getTone(token.bopomofo)) {
+                <span class="bopo-tone bopo-tone--right">{{ getTone(token.bopomofo) }}</span>
+                }
+            </span>
+            }
+        </span>
+
+        } @else if (mode === 'both' && token.bopomofo) {
+        <!-- Both mode: character LEFT, annotation RIGHT -->
+        <span class="bopo-block">
+            <span class="bopo-char">{{ token.char }}</span>
+            @if (isDotTone(token.bopomofo)) {
+            <!-- ˙ above the phonetics -->
+            <span class="bopo-inner bopo-inner--top">
+                <span class="bopo-tone bopo-tone--top">˙</span>
+                <span class="bopo-main">{{ getBase(token.bopomofo) }}</span>
+            </span>
+            } @else {
+            <!-- ˊˇˋ to the right, vertically centered -->
+            <span class="bopo-inner bopo-inner--right">
+                <span class="bopo-main">{{ getBase(token.bopomofo) }}</span>
+                @if (getTone(token.bopomofo)) {
+                <span class="bopo-tone bopo-tone--right">{{ getTone(token.bopomofo) }}</span>
+                }
+            </span>
+            }
+        </span>
+
+        } @else if (mode === 'both') {
+        <span class="char-plain">{{ token.char }}</span>
+        }
+
+        }
+    </p>
+    }
+</div>

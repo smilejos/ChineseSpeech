@@ -1,0 +1,132 @@
+.script-body {
+    padding: 0 1rem;
+}
+
+.script-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* vertically center each char+annotation pair */
+    gap: 0.15em;
+    margin-bottom: 1.4em;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.bullet {
+    color: var(--accent);
+    margin-right: 0.3em;
+    flex-shrink: 0;
+}
+
+.punct {
+    font-size: 1em;
+    color: var(--text-muted);
+}
+
+.char-plain {
+    display: inline-block;
+}
+
+/* ────────────────────────────────────────────────
+   Bopomofo block: character on LEFT, annotation on RIGHT
+   (Traditional Chinese horizontal bopomofo layout)
+──────────────────────────────────────────────── */
+.bopo-block {
+    display: inline-flex;
+    flex-direction: row;
+    /* ← key: char left | annotation right */
+    align-items: center;
+    /* vertically center annotation with character */
+    margin: 0 0.02em;
+}
+
+/* Bopomofo-only mode — no character, just the annotation block */
+.bopo-block.bopo-only {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0.1em;
+}
+
+/* Chinese character */
+.bopo-char {
+    font-size: 1em;
+    line-height: 1;
+}
+
+/* Phonetic body — vertical top-to-bottom */
+.bopo-main {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 0.5em;
+    color: var(--ruby-color);
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* ────────────────────────────────────────────────
+   Variant A: ˊ ˇ ˋ  →  RIGHT of phonetics, vertically CENTERED
+──────────────────────────────────────────────── */
+.bopo-inner--right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /* vertically center tone with phonetic column */
+    justify-content: center;
+    /* horizontally center within min-width */
+    min-width: 1em;
+}
+
+.bopo-tone--right {
+    font-size: 0.42em;
+    color: var(--ruby-color);
+    writing-mode: horizontal-tb;
+    line-height: 1;
+}
+
+/* ────────────────────────────────────────────────
+   Variant B: ˙  →  ABOVE the phonetics, horizontally centered
+──────────────────────────────────────────────── */
+.bopo-inner--top {
+    display: flex;
+    flex-direction: column;
+    /* ˙ on top, phonetics below */
+    align-items: center;
+    justify-content: center;
+    min-width: 1em;
+}
+
+.bopo-tone--top {
+    font-size: 0.42em;
+    color: var(--ruby-color);
+    writing-mode: horizontal-tb;
+    line-height: 1;
+    margin-bottom: 0.05em;
+}
+
+/* ── Compact / Print Layout ── */
+:host-context(body.compact-mode) .script-body,
+body.compact-mode .script-body {
+    padding: 0;
+}
+
+:host-context(body.compact-mode) .script-line,
+body.compact-mode .script-line {
+    font-size: 12pt;
+    margin-bottom: 0.8em;
+    gap: 0.1em;
+}
+
+/* Also apply compact styles automatically when printing */
+@media print {
+    .script-body {
+        padding: 0 !important;
+    }
+
+    .script-line {
+        font-size: 12pt !important;
+        margin-bottom: 0.8em !important;
+        gap: 0.1em !important;
+    }
+}

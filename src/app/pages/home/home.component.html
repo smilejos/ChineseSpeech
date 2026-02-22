@@ -1,0 +1,24 @@
+<div class="home-container">
+    <header class="home-header">
+        <h1 class="app-title">📖 注音稿閱讀器</h1>
+        <p class="app-subtitle">選擇一份稿件開始閱讀</p>
+    </header>
+
+    @if (loading()) {
+    <div class="loading">載入中...</div>
+    } @else if (error()) {
+    <div class="error">{{ error() }}</div>
+    } @else {
+    <ul class="script-list">
+        @for (script of scripts(); track script.file) {
+        <li class="script-card">
+            <a [routerLink]="['/reader', script.file]" class="script-link">
+                <span class="script-icon">📄</span>
+                <span class="script-title">{{ script.title }}</span>
+                <span class="script-arrow">›</span>
+            </a>
+        </li>
+        }
+    </ul>
+    }
+</div>
